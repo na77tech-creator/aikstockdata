@@ -57,14 +57,20 @@ def _won(v):
     return f"{v / 1e12:,.2f}조" if abs(v) >= 1e12 else f"{v / 1e8:,.0f}억"
 
 
+def _num(v, unit=""):
+    """Same rule as _won: some stocks have no quote at all, so close/volume can be null."""
+    return "n/a" if v is None else f"{v:,}{unit}"
+
+
 def stock(code):
     s = get(f"/data/public/s/{code}.json")          # ~5 KB per stock
     q = s.get("quote") or {}
     print(f"{s.get('name_ko')} ({s.get('code')}) · {s.get('market')}")
     # null means 'not provided'. 0 means an actual measured zero (see has_trade).
-    print(f"  종가 {q.get('close'):,}원 · 등락률 {q.get('change_pct')}% · 거래량 {q.get('volume'):,}")
-    print(f"  시가총액 {_won(q.get('market_cap_krw'))} · 기준일 {q.get('as_of')}"
-          f" · 거래여부 has_trade={q.get('has_trade')}")
+    print(f"  종가 {_num(q.get('close'), '원')} · 등락률 {_num(q.get('change_pct'), '%')}"
+          f" · 거래량 {_num(q.get('volume'))}")
+    print(f"  시가총액 {_won(q.get('market_cap_krw'))} · 기준일 {q.get('as_of') or 'n/a'}"
+          f" · 거래여부 has_trade={q.get('has_trade', 'n/a')}")
 
     fin = s.get("financials") or {}
     if fin:

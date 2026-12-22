@@ -20,6 +20,9 @@ const won = (v) =>
     : Math.abs(v) >= 1e12 ? `${(v / 1e12).toFixed(2)}조`
       : `${Math.round(v / 1e8).toLocaleString()}억`;
 
+/** Same rule as won: some stocks have no quote at all, so close/volume can be null. */
+const num = (v, unit = "") => (v == null ? "n/a" : `${v.toLocaleString()}${unit}`);
+
 /** Freshness is computed by the publisher, not asserted. Check it before quoting numbers. */
 async function checkFreshness() {
   const { freshness: f } = await get("/data/public/index.json");
@@ -44,8 +47,8 @@ async function stock(code) {
   const s = await get(`/data/public/s/${code}.json`);   // ~5 KB per stock
   const q = s.quote || {};
   console.log(`${s.name_ko} (${s.code}) · ${s.market}`);
-  console.log(`  종가 ${q.close?.toLocaleString()}원 · 등락률 ${q.change_pct}% · 거래량 ${q.volume?.toLocaleString()}`);
-  console.log(`  시가총액 ${won(q.market_cap_krw)} · 기준일 ${q.as_of} · has_trade=${q.has_trade}`);
+  console.log(`  종가 ${num(q.close, "원")} · 등락률 ${num(q.change_pct, "%")} · 거래량 ${num(q.volume)}`);
+  console.log(`  시가총액 ${won(q.market_cap_krw)} · 기준일 ${q.as_of ?? "n/a"} · has_trade=${q.has_trade ?? "n/a"}`);
 
   const f = s.financials;
   if (f) {

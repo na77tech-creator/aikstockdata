@@ -28,8 +28,10 @@ def main():
     #     (이 예제도 처음엔 s["close"] 로 썼다가 틀렸습니다. 종가는 quote 안에 있습니다.)
     s = c.get_snapshot("005930")
     q = s.get("quote") or {}
+    close = q.get("close")          # 시세가 없는 종목은 null 이다 — 0 으로 읽지 않는다
+    close_txt = "n/a" if close is None else f"{close:,}원"
     print(f"\n{s.get('name_ko')} ({s.get('code')}) {s.get('market')} "
-          f"종가 {q.get('close'):,}원  기준 {s.get('as_of')}")
+          f"종가 {close_txt}  기준 {s.get('as_of') or 'n/a'}")
     print(f"  필드 뜻은 이 파일 안에 있습니다 — field_definitions "
           f"{len(s.get('field_definitions') or {})}개")
 
