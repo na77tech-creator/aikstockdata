@@ -62,6 +62,31 @@ claude mcp add --transport http aikstockdata https://mcp.aikstockdata.com/mcp
 }
 ```
 
+**Windsurf** — `~/.codeium/windsurf/mcp_config.json` 에 `serverUrl` 로 넣습니다:
+
+```json
+{
+  "mcpServers": {
+    "aikstockdata": {
+      "serverUrl": "https://mcp.aikstockdata.com/mcp"
+    }
+  }
+}
+```
+
+**VS Code** — 작업 공간의 `.vscode/mcp.json` 에 넣습니다:
+
+```json
+{
+  "servers": {
+    "aikstockdata": {
+      "type": "http",
+      "url": "https://mcp.aikstockdata.com/mcp"
+    }
+  }
+}
+```
+
 도구 12개가 생깁니다.
 
 | 도구 | 무엇을 |
@@ -472,6 +497,31 @@ Or, for tools that take a config file (`claude_desktop_config.json` and friends)
 ```json
 {
   "mcpServers": {
+    "aikstockdata": {
+      "type": "http",
+      "url": "https://mcp.aikstockdata.com/mcp"
+    }
+  }
+}
+```
+
+**Windsurf** — add it with `serverUrl` in `~/.codeium/windsurf/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "aikstockdata": {
+      "serverUrl": "https://mcp.aikstockdata.com/mcp"
+    }
+  }
+}
+```
+
+**VS Code** — add it to `.vscode/mcp.json` in your workspace:
+
+```json
+{
+  "servers": {
     "aikstockdata": {
       "type": "http",
       "url": "https://mcp.aikstockdata.com/mcp"
