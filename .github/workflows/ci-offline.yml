@@ -20,7 +20,9 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"      - name: Set up Node.js
+          python-version: "3.11"
+
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -41,7 +43,9 @@ jobs:
           done
           if [ "$found" -eq 0 ]; then
             echo "No Python files found in examples/, scripts/, or tests/."
-          fi      - name: Shell syntax check (bash -n)
+          fi
+
+      - name: Shell syntax check (bash -n)
         shell: bash
         run: |
           set -euo pipefail
@@ -61,7 +65,9 @@ jobs:
             node --check examples/fetch_stock_safe.mjs
           else
             echo "SKIP: examples/fetch_stock_safe.mjs not present."
-          fi      - name: Offline doc link check
+          fi
+
+      - name: Offline doc link check
         shell: bash
         run: |
           set -euo pipefail
@@ -82,9 +88,3 @@ jobs:
           else
             echo "SKIP: tests/ directory not present."
           fi
-
-
-
-
-
-
