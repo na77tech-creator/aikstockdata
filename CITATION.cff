@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this repository or reference its tools and data schemas, please cite it using the metadata below."
+title: "AI K-Stock Data (aikstockdata)"
+type: software
+authors:
+  - name: "SB Co., Ltd. (na77tech-creator)"
+    website: "https://aikstockdata.com"
+repository-code: "https://github.com/na77tech-creator/aikstockdata"
+url: "https://aikstockdata.com"
+license: MIT
+abstract: "Keyless, no-signup Korean stock (KRX) and OpenDART disclosure data MCP server and public JSON feed with MIT-licensed client code and non-commercial attribution data terms (aiksd-public-1.1)."
+keywords:
+  - korean-stocks
+  - krx
+  - opendart
+  - mcp
+  - model-context-protocol
+  - json-feed
+  - financial-data

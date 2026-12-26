@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI K-Stock Data — Browser Widget Demo (005930)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #0f766e;
+      --ok-bg: #dcfce7;
+      --ok-fg: #166534;
+      --warn-bg: #fef3c7;
+      --warn-fg: #92400e;
+      --err-bg: #fee2e2;
+      --err-fg: #991b1b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1020;
+        --card: #111827;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #1f2937;
+        --accent: #2dd4bf;
+        --ok-bg: #064e3b;
+        --ok-fg: #a7f3d0;
+        --warn-bg: #78350f;
+        --warn-fg: #fde68a;
+        --err-bg: #7f1d1d;
+        --err-fg: #fecaca;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+    .sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+    }
+    .badge.stale {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+    }
+    .badge.error {
+      background: var(--err-bg);
+      color: var(--err-fg);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .metric {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    button {
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-height: 1.2em;
+    }
+    footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-live="polite">
+    <div class="header">
+      <div>
+        <h1 id="title">KRX Stock Snapshot</h1>
+        <p class="sub" id="subtitle">Loading public feed…</p>
+      </div>
+      <span id="status-badge" class="badge">loading</span>
+    </div>
+
+    <section class="grid" aria-label="Stock metrics">
+      <div class="metric">
+        <div class="label">Ticker</div>
+        <div class="value" id="m-code">n/a</div>
+      </div>
+      <div class="metric">
+        <div class="label">Close</div>
+        <div class="value" id="m-close">n/a</div>
+      </div>
+      <div class="metric">
+        <div class="label">Volume</div>
+        <div class="value" id="m-volume">n/a</div>
+      </div>
+      <div class="metric">
+        <div class="label">Coverage (Published / Universe)</div>
+        <div class="value" id="m-coverage">n/a</div>
+      </div>
+    </section>
+
+    <form class="controls" id="lookup-form">
+      <input
+        id="ticker-input"
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]{6}"
+        maxlength="6"
+        value="005930"
+        aria-label="6-digit KRX ticker code"
+        placeholder="e.g. 005930"
+      />
+      <button type="submit">Load</button>
+    </form>
+    <p class="status" id="message"></p>
+
+    <footer>
+      <span>Data: <a href="https://aikstockdata.com/" target="_blank" rel="noopener noreferrer">aikstockdata.com</a> (non-commercial, attribution)</span>
+      <span id="as-of">as-of: n/a</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const BASE = "https://aikstockdata.com/data/public";
+      const DEFAULT_CODE = "005930";
+
+      const el = (id) => document.getElementById(id);
+
+      // Keep real 0 intact; map only null, undefined, or empty string to "n/a".
+      function fmtValue(val) {
+        if (val === null || val === undefined || val === "") return "n/a";
+        if (typeof val === "number") {
+          return Number.isFinite(val) ? val.toLocaleString("en-US") : "n/a";
+        }
+        return String(val);
+      }
+
+      function firstDefined(obj, paths) {
+        if (!obj || typeof obj !== "object") return undefined;
+        for (const path of paths) {
+          let cur = obj;
+          let ok = true;
+          for (const key of path) {
+            if (cur !== null && typeof cur === "object" && key in cur) {
+              cur = cur[key];
+            } else {
+              ok = false;
+              break;
+            }
+          }
+          if (ok && cur !== undefined) return cur;
+        }
+        return undefined;
+      }
+
+      async function fetchJson(url) {
+        const res = await fetch(url, { mode: "cors", cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+        return res.json();
+      }
+
+      function setBadge(text, variant) {
+        const badge = el("status-badge");
+        badge.textContent = text;
+        badge.className = variant ? `badge ${variant}` : "badge";
+      }
+
+      async function loadTicker(rawCode) {
+        const code = String(rawCode || "").trim();
+        if (!/^\d{6}$/.test(code)) {
+          setBadge("invalid", "error");
+          el("message").textContent = "Enter a valid 6-digit KRX ticker code (e.g. 005930).";
+          return;
+        }
+
+        setBadge("loading", "");
+        el("message").textContent = "";
+
+        try {
+          const [indexData, stockData] = await Promise.all([
+            fetchJson(`${BASE}/index.json`),
+            fetchJson(`${BASE}/s/${code}.json`),
+          ]);
+
+          const isStale = Boolean(firstDefined(indexData, [["stale"], ["freshness", "stale"]]));
+          setBadge(isStale ? "stale" : "fresh", isStale ? "stale" : "");
+
+          const pubN = firstDefined(indexData, [["coverage", "published_n"]]);
+          const uniN = firstDefined(indexData, [["coverage", "universe_n"]]);
+          el("m-coverage").textContent = `${fmtValue(pubN)} / ${fmtValue(uniN)}`;
+
+          const name = firstDefined(stockData, [["name"], ["stock_name"], ["name_en"], ["name_ko"]]);
+          const resolvedCode = firstDefined(stockData, [["code"], ["ticker"], ["symbol"]]) ?? code;
+          const close = firstDefined(stockData, [["close"], ["price", "close"], ["latest", "close"], ["quote", "close"]]);
+          const volume = firstDefined(stockData, [["volume"], ["price", "volume"], ["latest", "volume"], ["quote", "volume"]]);
+          const asOf = firstDefined(indexData, [["as_of"], ["updated_at"], ["date"], ["freshness", "as_of"]]);
+
+          el("title").textContent = name ? `${name} (${resolvedCode})` : `KRX ${resolvedCode}`;
+          el("subtitle").textContent = isStale
+            ? "Feed reports stale status; verify against latest session."
+            : "Direct browser CORS fetch (no API key required).";
+          el("m-code").textContent = fmtValue(resolvedCode);
+          el("m-close").textContent = fmtValue(close);
+          el("m-volume").textContent = fmtValue(volume);
+          el("as-of").textContent = `as-of: ${fmtValue(asOf)}`;
+          el("message").textContent = isStale
+            ? "Warning: index.json indicates stale data."
+            : "Loaded successfully.";
+        } catch (err) {
+          setBadge("error", "error");
+          el("subtitle").textContent = "Unable to load data.";
+          el("message").textContent = String(err && err.message ? err.message : err);
+        }
+      }
+
+      el("lookup-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        loadTicker(el("ticker-input").value);
+      });
+
+      loadTicker(DEFAULT_CODE);
+    })();
+  </script>
+</body>
+</html>

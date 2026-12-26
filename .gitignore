@@ -4,3 +4,11 @@ node_modules/
 .DS_Store
 __pycache__/
 *.pyc
+
+# Offline snapshots and generated exports
+snapshots/
+disclosures_*.csv
+
+# Local env
+.env
+.env.*

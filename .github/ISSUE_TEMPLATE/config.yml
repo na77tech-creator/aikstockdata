@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Data catalog and docs (aikstockdata.com)
+    url: https://aikstockdata.com/
+    about: Public data catalog, /llms.txt, and license terms.
+  - name: MCP endpoint documentation
+    url: https://aikstockdata.com/en/mcp
+    about: Remote MCP server setup (Streamable HTTP, no API key).
+  - name: Security policy / vulnerability reporting
+    url: https://github.com/na77tech-creator/aikstockdata/blob/master/SECURITY.md
+    about: How to report a security vulnerability privately.
