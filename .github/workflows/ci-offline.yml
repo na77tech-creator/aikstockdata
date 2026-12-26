@@ -1,0 +1,90 @@
+name: Offline CI
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Python syntax check (py_compile)
+        shell: bash
+        run: |
+          set -euo pipefail
+          found=0
+          for dir in examples scripts tests; do
+            if [ -d "$dir" ]; then
+              while IFS= read -r -d '' file; do
+                found=1
+                echo "[py_compile] $file"
+                python3 -m py_compile "$file"
+              done < <(find "$dir" -type f -name '*.py' -print0)
+            fi
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "No Python files found in examples/, scripts/, or tests/."
+          fi      - name: Shell syntax check (bash -n)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f examples/curl_recipes.sh ]; then
+            echo "[bash -n] examples/curl_recipes.sh"
+            bash -n examples/curl_recipes.sh
+          else
+            echo "SKIP: examples/curl_recipes.sh not present."
+          fi
+
+      - name: Node syntax check (node --check)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f examples/fetch_stock_safe.mjs ]; then
+            echo "[node --check] examples/fetch_stock_safe.mjs"
+            node --check examples/fetch_stock_safe.mjs
+          else
+            echo "SKIP: examples/fetch_stock_safe.mjs not present."
+          fi      - name: Offline doc link check
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f scripts/check_doc_links.py ]; then
+            echo "[check_doc_links] scripts/check_doc_links.py"
+            python3 scripts/check_doc_links.py
+          else
+            echo "SKIP: scripts/check_doc_links.py not present."
+          fi
+
+      - name: Offline unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d tests ]; then
+            echo "[unittest] tests/"
+            python3 -m unittest discover -s tests -v
+          else
+            echo "SKIP: tests/ directory not present."
+          fi
+
+
+
+
+
+
