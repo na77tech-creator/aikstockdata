@@ -1,0 +1,33 @@
+name: daily-smoke
+
+on:
+  schedule:
+    - cron: "15 10 * * 1-5"   # 19:15 KST, Mon-Fri (after the ~18:30 KST publish)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Public JSON endpoints
+        run: |
+          set -euo pipefail
+          for path in index.json today.json disclosures.json s/005930.json; do
+            code=$(curl -sS -o /tmp/payload.json -w "%{http_code}" -A "aikstockdata-daily-smoke/1.0" "https://aikstockdata.com/data/public/$path")
+            echo "$path -> HTTP $code"
+            test "$code" -eq 200
+            python3 -c "import json; d=json.load(open('/tmp/payload.json')); assert isinstance(d,(dict,list)) and len(d)>0, 'empty JSON'"
+          done
+
+      - name: MCP tools/list
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /tmp/mcp.json -w "%{http_code}" -X POST -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' "https://mcp.aikstockdata.com/mcp")
+          echo "mcp tools/list -> HTTP $code"
+          if [ "$code" -lt 200 ] || [ "$code" -ge 500 ]; then
+            echo "unexpected MCP status: $code"
+            exit 1
+          fi
