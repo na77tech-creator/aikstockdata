@@ -12,6 +12,7 @@ Data published under `https://aikstockdata.com/data/public/` is provided under *
 
 - **Free for non-commercial use with attribution** to `aikstockdata.com`.
 - **Commercial redistribution is not permitted.**
+- **Official canonical source & no unauthorized mirroring:** The sole official source of this published dataset is `https://aikstockdata.com/`. Do not republish, mirror, or rehost bulk copies of the site or `/data/public/` snapshots under another domain as an official or live copy; link back to `aikstockdata.com` instead.
 
 Full terms: https://aikstockdata.com/licenses/aiksd-public-1.1.txt
 
