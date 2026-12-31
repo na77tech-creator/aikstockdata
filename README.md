@@ -28,6 +28,7 @@
 [![Listed in Awesome Public Free APIs](https://img.shields.io/badge/Listed_in-Awesome_Public_Free_APIs-0f766e?style=flat-square&logo=github)](https://github.com/gunjanjaswal/Awesome-Public-Free-Apis/pull/65)
 [![Listed in awesome-mcp](https://img.shields.io/badge/Listed_in-awesome--mcp-111827?style=flat-square&logo=github)](https://github.com/abordage/awesome-mcp/pull/508)
 [![Listed in public-apis-cn](https://img.shields.io/badge/Listed_in-public--apis--cn-b91c1c?style=flat-square&logo=github)](https://github.com/llf007/public-apis-cn/pull/165)
+[![Emerging in Awesome AI Agents](https://img.shields.io/badge/Emerging_in-Awesome_AI_Agents-0969da)](https://nipunaranasinghe.github.io/awesome-ai-agents/#emerging?q=AI%20K-Stock%20Data%20%28aikstockdata%29)
 
 > English documentation is in the [second half of this page](#english).
 
