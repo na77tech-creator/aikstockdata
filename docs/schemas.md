@@ -3,7 +3,7 @@
 - Base URL: `https://aikstockdata.com/data/public/`
 - Refresh cadence: each trading day around 18:30 KST (T+1 confirmed close, **not** real-time quotes)
 - CORS: `Access-Control-Allow-Origin: *`
-- Data license: `aiksd-public-1.1` (non-commercial use with attribution to `aikstockdata.com`; see `license.url` in each payload)
+- Data license: `aiksd-public-1.2` (non-commercial use with attribution to `aikstockdata.com`; see `license.url` in each payload)
 - Payload `schema_version`: `1.1` (single-stock history `s/{code}_history.json` is `1.0`)
 
 > Only fields verified against the live responses (checked 2026-12-27 KST, snapshot `20261226-150312`) are listed below.
@@ -30,4 +30,4 @@
 - **6-digit KRX tickers**: always parse and store ticker codes as strings (`"005930"`, never integer `5930`).
 - **`null` vs `0`**: missing values serialize as `null` (display as `"n/a"`). Real numeric `0` is a valid observation and must never be coerced to `"n/a"`.
 - **Dynamic coverage counts**: read `index.json` `coverage.published_n` / `coverage.universe_n` at runtime instead of hardcoding static stock totals (observed on the 2026-12-26 snapshot: `published_n` 2774, `universe_n` 2782, `excluded_n` 8).
-- **Attribution**: cite `aikstockdata.com` and keep usage non-commercial, as required by `aiksd-public-1.1`.
+- **Attribution**: cite `aikstockdata.com` and keep usage non-commercial, as required by `aiksd-public-1.2`.

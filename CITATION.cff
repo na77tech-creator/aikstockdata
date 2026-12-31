@@ -8,7 +8,7 @@ authors:
 repository-code: "https://github.com/na77tech-creator/aikstockdata"
 url: "https://aikstockdata.com"
 license: MIT
-abstract: "Keyless, no-signup Korean stock (KRX) and OpenDART disclosure data MCP server and public JSON feed with MIT-licensed client code and non-commercial attribution data terms (aiksd-public-1.1)."
+abstract: "Keyless, no-signup Korean stock (KRX) and OpenDART disclosure data MCP server and public JSON feed with MIT-licensed client code and non-commercial attribution data terms (aiksd-public-1.2)."
 keywords:
   - korean-stocks
   - krx

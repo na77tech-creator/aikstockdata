@@ -63,4 +63,4 @@ Each item in `disclosures.json` `events[]` tags OpenDART filings with `receipt_t
 ### 5. Licensing Boundary
 
 - Repository code and examples: **MIT License**.
-- Public data feeds: **`aiksd-public-1.1`** (non-commercial use with attribution to `aikstockdata.com`; no commercial redistribution).
+- Public data feeds: **`aiksd-public-1.2`** (non-commercial use with attribution to `aikstockdata.com`; no commercial redistribution).

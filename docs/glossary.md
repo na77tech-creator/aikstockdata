@@ -14,4 +14,4 @@ Korean–English glossary of the domain terms used across `aikstockdata.com` (`n
 | snapshot_id | 스냅샷 ID | Identifier of a publishing run (e.g. `20261226-150312`). / 발행 회차 식별자. |
 | Remote MCP server | 원격 MCP 서버 | Stateless Streamable HTTP MCP endpoint at https://mcp.aikstockdata.com/mcp (12 read-only tools, no auth). / 인증 없이 쓰는 원격 MCP 서버. |
 | disclosure impact | 공시 이후 주가 경로 | Median market-adjusted return at +1/+5/+20 trading days by filing type — a historical record, not a forecast. / 공시 유형별 이후 중앙값 통계. 예측이 아닙니다. |
-| aiksd-public-1.1 | 데이터 이용 조건 | Published data license: free non-commercial use with attribution; commercial redistribution not permitted. Code is MIT. / 출처 표기 비영리 이용. 상업적 재배포 불허. |
+| aiksd-public-1.2 | 데이터 이용 조건 | Published data license: free non-commercial use with attribution; commercial redistribution not permitted. Code is MIT. / 출처 표기 비영리 이용. 상업적 재배포 불허. |

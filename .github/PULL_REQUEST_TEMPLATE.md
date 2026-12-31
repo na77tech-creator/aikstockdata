@@ -9,4 +9,4 @@
 - [ ] Uses a custom `User-Agent` header for HTTP requests (avoids default UA 403)
 - [ ] No API keys, tokens, credentials, or `.env` files committed
 - [ ] Syntax/smoke checks passed (`git diff --check` + script checks)
-- [ ] Preserves MIT code vs `aiksd-public-1.1` non-commercial data attribution rules
+- [ ] Preserves MIT code vs `aiksd-public-1.2` non-commercial data attribution rules

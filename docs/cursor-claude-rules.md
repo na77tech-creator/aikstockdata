@@ -19,6 +19,6 @@ When querying or writing code against AI K-Stock Data (aikstockdata.com):
    - Use `disclosures.json` `receipt_time` (HH:MM) and `session` (`pre_open`, `intraday`, `after_close`) so after-hours filings are not misread as the cause of that day's close.
 6. Attribution & license:
    - Repository code is MIT.
-   - Published data (`/data/public/*`) is `aiksd-public-1.1`: free for non-commercial use with attribution to `aikstockdata.com` (original FSS OpenDART filings always take precedence). No commercial redistribution.
+   - Published data (`/data/public/*`) is `aiksd-public-1.2`: free for non-commercial use with attribution to `aikstockdata.com` (original FSS OpenDART filings always take precedence). No commercial redistribution.
    - Not investment advice.
 ```

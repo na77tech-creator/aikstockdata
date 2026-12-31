@@ -36,5 +36,5 @@ The output uses `utf-8-sig` (UTF-8 with BOM), so Korean text opens cleanly in Ex
 
 - Data refreshes once daily (typically ~18:30 KST, T+1 close basis — not real-time quotes / 실시간 시세 아님).
 - Always check `index.json` freshness/`stale` status before relying on a sheet for reporting.
-- Client code is MIT-licensed; public data follows `aiksd-public-1.1` (non-commercial use with attribution to `aikstockdata.com`; no commercial redistribution).
+- Client code is MIT-licensed; public data follows `aiksd-public-1.2` (non-commercial use with attribution to `aikstockdata.com`; no commercial redistribution).
 - 출처 표기: `Data: aikstockdata.com (FSC Public Data Portal · FSS OpenDART, non-commercial use)`

@@ -36,8 +36,8 @@ GitHub Actions also runs `.github/workflows/daily-smoke.yml` (19:15 KST, Mon–F
 ## 3. License boundary check / 라이선스 경계
 
 - Code, schemas, and examples: **MIT**.
-- Published data (`/data/public/*`): **`aiksd-public-1.1`** — free non-commercial use with attribution to `aikstockdata.com`; commercial redistribution is not permitted.
-- Data sources: Korea FSC Public Data Portal (KOGL Type 4: attribution, no commercial use, no changes) and FSS OpenDART.
+- Published data (`/data/public/*`): **`aiksd-public-1.2`** — free non-commercial use with attribution to `aikstockdata.com`; commercial redistribution is not permitted.
+- Data sources: Korea FSC Public Data Portal (KOGL Type 1: attribution) and FSS OpenDART.
 - Never describe the data as "commercial use allowed" or "real-time".
 
 ## 4. Release notes / 변경 기록

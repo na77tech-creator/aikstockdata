@@ -21,7 +21,7 @@
    - Connect via `claude mcp add --transport http aikstockdata https://mcp.aikstockdata.com/mcp`.
    - Link to `examples/quickstart.py`, `examples/disclosures_watch.py`, and `scripts/validate_public_data.py`.
 6. **Constraints & License**
-   - T+1 confirmed closes (not real-time); MIT code + `aiksd-public-1.1` non-commercial data with attribution.
+   - T+1 confirmed closes (not real-time); MIT code + `aiksd-public-1.2` non-commercial data with attribution.
 
 ## Canonical Links
 
