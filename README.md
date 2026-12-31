@@ -21,7 +21,7 @@
 [![MCP connector](https://glama.ai/mcp/connectors/com.aikstockdata/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.aikstockdata/mcp)
 [![MCP Queen operational grade](https://mcpqueen.com/badge/com.aikstockdata/mcp.svg)](https://mcpqueen.com/s/com.aikstockdata/mcp)
 [![Auth](https://img.shields.io/badge/auth-none-brightgreen)]()
-[![License](https://img.shields.io/badge/data-non--commercial%2C%20attribution-orange)](https://aikstockdata.com/licenses/aiksd-public-1.1.txt)
+[![License](https://img.shields.io/badge/data-non--commercial%2C%20attribution-orange)](https://aikstockdata.com/licenses/aiksd-public-1.2.txt)
 
 [![Listed in Awesome MCP Servers](https://img.shields.io/badge/Listed_in-Awesome_MCP_Servers-2563eb?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/mcp-servers/)
 [![Listed in Awesome AI Tools](https://img.shields.io/badge/Listed_in-Awesome_AI_Tools-2563eb?style=flat-square&logo=github)](https://buttercannfly.github.io/awesome/ai-tools/)
@@ -428,10 +428,10 @@ https://aikstockdata.com/data/public/index.json     ← `schemas` 배열이 전 
 - **금융감독원 전자공시시스템(DART)** — 공시
 - **금융위원회 공공데이터포털** — 일별 확정 종가
 
-발행 파일(`/data/public/*`)의 이용 조건은 [`aiksd-public-1.1`](https://aikstockdata.com/licenses/aiksd-public-1.1.txt) 입니다.
+발행 파일(`/data/public/*`)의 이용 조건은 [`aiksd-public-1.2`](https://aikstockdata.com/licenses/aiksd-public-1.2.txt) 입니다.
 **출처를 표기하면 비영리 목적으로 인용·이용할 수 있고, 상업적 재배포는 허용하지 않습니다.**
 
-본 사이트가 공개하는 데이터(/data/public/*)는 출처를 표기하면 비영리 목적으로 인용·이용할 수 있습니다. 상업적(영리) 목적의 재배포는 어떤 경우에도 허용하지 않습니다. 시세(종가·거래량·시가총액 등)는 금융위원회 공공데이터포털이 원천이며 원천의 이용허락범위(공공누리 제4유형: 출처표시·상업적 이용금지·변경금지)와 제공기관 안내도 함께 따라야 하고, 공시 내용은 금융감독원 전자공시시스템(DART)의 이용 조건을 따릅니다. 다만 증권사 실시간 시세 등 원천의 실시간 정보를 그대로 재배포하는 것은 허용되지 않습니다.
+본 사이트가 공개하는 데이터(/data/public/*)는 출처를 표기하면 비영리 목적으로 인용·이용할 수 있습니다. 상업적(영리) 목적의 재배포는 어떤 경우에도 허용하지 않습니다. 시세(종가·거래량·시가총액 등)는 금융위원회 공공데이터포털이 원천이며 원천의 이용허락범위(공공누리 제1유형: 출처표시)와 제공기관 안내도 함께 따라야 하고, 공시 내용은 금융감독원 전자공시시스템(DART)의 이용 조건을 따릅니다. 다만 증권사 실시간 시세 등 원천의 실시간 정보를 그대로 재배포하는 것은 허용되지 않습니다.
 
 인용할 때는 아래처럼 출처를 적어 주세요.
 
@@ -789,10 +789,10 @@ Data derives from Korean public sources:
 - **금융감독원 전자공시시스템 (DART)** — regulatory filings
 - **금융위원회 공공데이터포털** — daily settled closing prices
 
-The published files (`/data/public/*`) are licensed under [`aiksd-public-1.1`](https://aikstockdata.com/licenses/aiksd-public-1.1.txt).
+The published files (`/data/public/*`) are licensed under [`aiksd-public-1.2`](https://aikstockdata.com/licenses/aiksd-public-1.2.txt).
 **Non-commercial use with attribution; commercial redistribution is not permitted.**
 
-Data published here (/data/public/*) may be quoted and used for non-commercial purposes with attribution. Commercial redistribution is not permitted in any form. Market prices come from the Financial Services Commission's public data portal and are also subject to that source's licence (KOGL Type 4: attribution, non-commercial, no derivatives) and notices; disclosure content follows FSS DART's terms. Real-time quotes are never redistributed here.
+Data published here (/data/public/*) may be quoted and used for non-commercial purposes with attribution. Commercial redistribution is not permitted in any form. Market prices come from the Financial Services Commission's public data portal and are also subject to that source's licence (KOGL Type 1: attribution) and notices; disclosure content follows FSS DART's terms. Real-time quotes are never redistributed here.
 
 Cite as:
 
