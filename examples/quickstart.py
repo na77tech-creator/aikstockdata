@@ -20,7 +20,7 @@ BASE = "https://aikstockdata.com"
 
 
 def get(path):
-    """Fetch a public JSON file. A User-Agent header is required."""
+    """Fetch a public JSON file. A descriptive User-Agent is recommended (any UA returns 200 as of 2026-12-31)."""
     req = urllib.request.Request(BASE + path, headers={"User-Agent": "aikstockdata-example"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read().decode("utf-8"))

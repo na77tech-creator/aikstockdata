@@ -6,7 +6,7 @@ This repository provides open-source examples, schemas, and documentation for **
 
 1. Check the live feed overview and data license (`aiksd-public-1.2`) at [aikstockdata.com](https://aikstockdata.com/).
 2. Review [`docs/troubleshooting.md`](docs/troubleshooting.md) for common fixes:
-   - HTTP `403` from default Python `User-Agent` headers
+   - `User-Agent` questions (no longer blocked — any UA returns 200 as of 2026-12-31)
    - Leading zeros stripped from 6-digit KRX tickers (`"005930"` -> `5930`)
    - Distinguishing `null` (`"n/a"`) from real numeric `0`
    - `stale` status during weekends, market holidays, or upstream delays

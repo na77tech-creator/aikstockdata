@@ -51,7 +51,7 @@ SSE transport, which this server does not offer.
 
 ## Notes
 
-- Data: KOSPI / KOSDAQ / KONEX T+1 confirmed closing prices, DART disclosures with receipt times,
+- Data: KOSPI / KOSDAQ / KONEX previous business day's settled closing prices, DART disclosures with receipt times,
   earnings — free. Sources: Financial Services Commission public data portal and DART.
 - License: `aiksd-public-1.2` — non-commercial use with attribution; commercial redistribution is
   not permitted. https://aikstockdata.com/licenses/aiksd-public-1.2.txt

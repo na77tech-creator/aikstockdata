@@ -28,10 +28,10 @@ GitHub Actions also runs `.github/workflows/daily-smoke.yml` (19:15 KST, Mon–F
 
 1. One resource or one change per PR; no hardcoded stock counts (read `index.json`).
 2. `null` vs `0` handled correctly (missing → `"n/a"`, real `0` stays `0`).
-3. Custom `User-Agent` header in any new HTTP code.
+3. Descriptive `User-Agent` header in new HTTP code (recommended, not required — any UA returns 200 as of 2026-12-31).
 4. No API keys, tokens, credentials, or `.env` files.
 5. `git diff --check` and the syntax/smoke checks above pass.
-6. Claims about the data match the live endpoints (T+1 closes, not real-time).
+6. Claims about the data match the live endpoints (previous business day's settled close, not real-time).
 
 ## 3. License boundary check / 라이선스 경계
 

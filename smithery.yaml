@@ -24,14 +24,14 @@ metadata:
   name: aikstockdata
   displayName: 한국주식데이터 (Korean Stock Data)
   description: >-
-    KOSPI/KOSDAQ/KONEX confirmed closing prices (T+1, Financial Services Commission),
+    KOSPI/KOSDAQ/KONEX previous-business-day settled closing prices (Financial Services Commission),
     DART regulatory filings with receipt time (HH:MM), preliminary quarterly
     earnings, and post-filing price paths by filing type. No signup, no API key.
   homepage: https://aikstockdata.com
   documentation: https://aikstockdata.com/ai
   repository: https://github.com/na77tech-creator/aikstockdata
   registry: com.aikstockdata/mcp        # 공식 MCP 레지스트리 등재명(도메인 소유 인증)
-  license: MIT                          # 코드 기준. 데이터는 공공데이터 2차 저작물
+  license: MIT                          # 코드 기준. 발행 데이터는 aiksd-public-1.2(출처 표기 비영리, 상업적 재배포 불허)
   tags:
     - finance
     - korea

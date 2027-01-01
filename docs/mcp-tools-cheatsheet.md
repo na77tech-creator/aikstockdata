@@ -10,7 +10,7 @@
 | --- | --- |
 | `get_today` | Daily Korean market digest (index moves, breadth, 52-week high/low counts, top disclosures & growth) |
 | `search_stock` | Find a 6-digit ticker from Korean/English name fragment or code (excludes ETFs) |
-| `get_stock` | Single stock snapshot by 6-digit code: T+1 close, change, market cap, latest financials |
+| `get_stock` | Single stock snapshot by 6-digit code: prior-day settled close, change, market cap, latest financials |
 | `get_rankings` | Measured DART financial rankings (`kind='growth'` or `kind='quiet'`) |
 | `get_market_summary` | KOSPI/KOSDAQ index close, change, % and advance/decline breadth only |
 | `list_stocks` | Filtered stock list (turnaround, 52-week highs/lows, rankings, optional market-cap bounds) |

@@ -13,6 +13,6 @@ Quick, keyless examples for reading `aikstockdata.com` public JSON datasets and 
 
 ## Shared Rules
 
-- Send a custom `User-Agent` header (a default library user agent may be rejected with HTTP 403).
+- Send a descriptive `User-Agent` header (recommended; since 2026-12-31 any User-Agent returns HTTP 200).
 - Keep KRX ticker codes as 6-digit strings (e.g., `"005930"`).
 - Treat missing/`null` values as `"n/a"`, not `0`.

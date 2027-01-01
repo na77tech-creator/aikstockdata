@@ -16,7 +16,7 @@ def main():
     c = a.Client()
 
     # ① 언제 것인지 먼저 본다. 이 데이터는 실시간이 아니다 —
-    #    매 거래일 18:10 KST 발행, 시세는 T+1 확정 종가.
+    #    매 거래일 18:10 KST 발행, 시세는 전일 확정 종가.
     today = c.get_today()
     info = today.as_of_info
     print(f"기준일 {info['as_of_iso']} · 발행 {info['generated_kst']} "

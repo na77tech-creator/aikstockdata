@@ -8,7 +8,7 @@
 
 <sub>수록 종목 수는 매 거래일 바뀝니다 — 여기에 수를 적어 두면 그 순간부터 낡습니다.
 현재 값은 [`index.json`](https://aikstockdata.com/data/public/index.json) 의 `coverage`
-(`universe_n` · `published_n` · `excluded_n`)에 있습니다.</sub>
+(`universe_n` · `published_n` · `excluded_n`)에 있습니다. 2027-01-01 기준 값은 수록 대상 2,780종목(KOSPI·KOSDAQ·KONEX, ETF 없음) · 정상수집 2,774 · 제외 6입니다.</sub>
 
 🔗 **사이트** https://aikstockdata.com · **MCP 주소** `https://mcp.aikstockdata.com/mcp`
 
@@ -119,7 +119,7 @@ import urllib.request, json
 
 def get(path):
     url = "https://aikstockdata.com/data/public/" + path
-    # User-Agent 를 반드시 준다. CDN 봇 필터가 파이썬 기본 UA 를 403 한다.
+    # User-Agent 는 이제 필수가 아니다(2026-12-31 확인: 어떤 UA 든 200). 이름을 밝히는 습관은 좋다.
     req = urllib.request.Request(url, headers={"User-Agent": "my-app"})
     return json.load(urllib.request.urlopen(req))
 
@@ -334,7 +334,7 @@ MCP 없이 주소만 쓸 때 필요한 표입니다. **크기는 정확한 수�
 [`index.json`](https://aikstockdata.com/data/public/index.json) 의 `file_bytes` 에 있습니다.
 
 > ⚠️ **대부분의 AI fetch 도구는 응답을 150 KB 안팎에서 자릅니다. 잘린 JSON 은
-> 파싱되지 않습니다.** 지금 35개 중 **12개가 그 문턱을 넘습니다** —
+> 파싱되지 않습니다.** 지금 36개 중 **15개가 그 문턱을 넘습니다**(2027-01-01 측정) —
 > 표에서 ★큼 으로 표시된 것은 소형 대체본을 쓰세요. 대체본 목록은 카탈로그의
 > `fetch_guide.small_alternatives` 에 있습니다.
 
@@ -342,7 +342,7 @@ MCP 없이 주소만 쓸 때 필요한 표입니다. **크기는 정확한 수�
 |---|---|---|
 | [`earnings.json`](https://aikstockdata.com/data/public/earnings.json) | 어닝 스코어보드(실적 공시 롤링 120일 — rankings 에서 분리) | ★큼 (~2,970 KB) — 직접 받지 말고 `earnings_recent60.json` |
 | [`disclosure_impact.json`](https://aikstockdata.com/data/public/disclosure_impact.json) | 공시 유형별 이후 주가 경로(시장조정 중앙값) | ★큼 (~1,978 KB) — 직접 받지 말고 `disclosure_impact_summary.json` |
-| [`quotes.json`](https://aikstockdata.com/data/public/quotes.json) | 시세 전체(T+1 종가) | ★큼 (~731 KB) — 직접 받지 말고 `quotes_top300.json` |
+| [`quotes.json`](https://aikstockdata.com/data/public/quotes.json) | 시세 전체(전일 확정 종가) | ★큼 (~731 KB) — 직접 받지 말고 `quotes_top300.json` |
 | [`screen.json`](https://aikstockdata.com/data/public/screen.json) | ★조건 검색 재료(전 종목 한 줄 — 흑자전환·시총/영업이익 배수·52주 신고저) | ★큼 (~612 KB) — 직접 받지 말고 `screen_top300.json` |
 | [`earnings_calendar.json`](https://aikstockdata.com/data/public/earnings_calendar.json) | ★실적 캘린더(이번 분기 접수 완료 / 아직 없음 + 법정 마감 D-day) | ★큼 (~584 KB) — 직접 받지 말고 `earnings_calendar_summary.json` |
 | [`search_index.json`](https://aikstockdata.com/data/public/search_index.json) | 종목 인덱스(전 종목 code·이름·개별 JSON URL 리터럴 — 477KB, URL 조립 못 하는 환경용) | ★큼 (~477 KB) — 직접 받지 말고 `search_index_rows.json` |
@@ -398,7 +398,7 @@ https://aikstockdata.com/data/public/index.json     ← `schemas` 배열이 전 
 
 - **`null` 은 0이 아닙니다.** 결측은 `null`, `0` 은 실제로 측정된 0입니다(거래 없음 등,
   `has_trade: false` 로 표시).
-- **'기준일'이 두 개입니다.** `quote_as_of`(시세 기준일, T+1 확정 종가)와
+- **'기준일'이 두 개입니다.** `quote_as_of`(시세 기준일, 전일 확정 종가)와
   `disclosure_through`(공시 수록일)는 따로 움직입니다. 하나의 "오늘"로 합치지 마세요.
 - **신선도는 주장이 아니라 계산값입니다.** `index.json → freshness.status` 는 실제 경과일에서
   나옵니다(`fresh` 4일 이내 / `delayed` 5~7일 / `stale` 8일 이상). `quote_as_of_age_days` 를
@@ -417,7 +417,7 @@ https://aikstockdata.com/data/public/index.json     ← `schemas` 배열이 전 
 
 ## 없는 것
 
-실시간·분봉 시세가 없습니다(전 영업일 확정 종가, T+1). 증권사 유래의 컨센서스·목표주가·
+실시간·분봉 시세가 없습니다(전 영업일 확정 종가). 증권사 유래의 컨센서스·목표주가·
 선행 PER 이 없습니다 — PER(TTM)·PBR 은 **공공 원천만으로**(DART 정기보고서 + 확정 종가) 계산해 싣고,
 못 내는 자리는 null 과 이유(`pe_note`·`pb_note`)를 적습니다. 주문 실행 기능이 없습니다.
 **의도된 것입니다.**
@@ -437,6 +437,8 @@ https://aikstockdata.com/data/public/index.json     ← `schemas` 배열이 전 
 인용할 때는 아래처럼 출처를 적어 주세요.
 
 > 자료: 한국주식데이터(aikstockdata.com) — 원천: 금융감독원 DART · 금융위원회 공공데이터포털
+
+운영 주체는 **주식회사 에스비(SB Co., Ltd.)** 입니다. 인용용 DOI(Zenodo 대표 DOI): <https://doi.org/10.5281/zenodo.22502446>
 
 이 저장소의 코드는 MIT 라이선스입니다(`LICENSE` 참조). 위 데이터 라이선스는 발행되는
 JSON·CSV 파일에 적용되며 이 저장소의 코드에는 적용되지 않습니다.
@@ -572,7 +574,7 @@ samsung = get("/data/public/s/005930.json")     # one stock, ~5 KB
 print(samsung["quote"], samsung["financials"])
 ```
 
-**Why the User-Agent header?** The CDN's bot filter rejects the default `Python-urllib` user agent with a 403. `requests`, `curl`, `httpx` and browser `fetch` work without it. Sending any UA string is enough.
+**Do I need a User-Agent header?** No. Confirmed on 2026-12-31: any User-Agent — including Python's default `Python-urllib/3.x` and no header at all — returns HTTP 200, because the old CDN bot filter is off. A descriptive `User-Agent` is still good practice; if a 403 ever shows up, set any UA string and retry.
 
 ### JavaScript (browser or Node — CORS is open)
 
@@ -627,8 +629,8 @@ https://aikstockdata.com/data/public/index.json
 | Endpoint | What it is | Size |
 |---|---|---|
 | `today.json` | One‑day digest — **KOSPI/KOSDAQ index close**, breadth, top filings, rankings | small (~11 KB) |
-| `s/{code6}.json` | **One stock** — quote, financials, recent filings, signals | small (~6 KB × 2,837 files) |
-| `s/{code6}_history.json` | **One stock, full stored history** — `[date, close, volume]`; `count`/`period`/`retention` say how much | small (~11 KB × 2,796 files) |
+| `s/{code6}.json` | **One stock** — quote, financials, recent filings, signals | small (~6 KB × 2,854 files, 2027-01-01) |
+| `s/{code6}_history.json` | **One stock, full stored history** — `[date, close, volume]`; `count`/`period`/`retention` say how much | small (~11 KB × 2,780 files, 2027-01-01) |
 | `disclosure_impact.json` | **What happened after each filing type** — market‑adjusted median return at +1/+5 trading days (+20 once that type's sample is full — see `h20_status`) | ★large (~1,978 KB) — fetch `disclosure_impact_summary.json` instead |
 | `disclosures_intraday.json` | **Today's filings with receipt times (HH:MM)** — published 15:00 KST, before the close | medium (~49 KB) |
 | `dart_receipt_times.json` | **Receipt number → HH:MM lookup** — not available from any public API | ★large (~359 KB) — fetch `dart_receipt_times_min.json` instead |
@@ -651,8 +653,8 @@ https://aikstockdata.com/data/public/index.json
 written here is stale the next evening. Measured 2026-09-21 18:10 KST from
 [`index.json`](https://aikstockdata.com/data/public/index.json) — its `file_bytes` always
 has the current byte count, and `fetch_guide.small_alternatives` names the smaller file to
-use instead. Right now 12 of 35 files are over the 150 KB
-truncation threshold.</sub>
+use instead. Right now 15 of 36 files are over the 150 KB
+truncation threshold (measured 2027-01-01).</sub>
 
 Also: [**`/openapi.json`**](https://aikstockdata.com/openapi.json) (OpenAPI 3.1 — drop it into a
 ChatGPT custom GPT as an Action, or generate an SDK) ·
@@ -756,7 +758,7 @@ hours. Now the date and the data cannot disagree.)
 
 - **`null` never means zero.** A missing value is `null`. `0` means an actual measured zero
   (e.g. no trades that day, flagged by `has_trade: false`).
-- **Two different "as of" dates.** `quote_as_of` (price date, T+1 settled close) and
+- **Two different "as of" dates.** `quote_as_of` (price date, prior-day settled close) and
   `disclosure_through` (last filing receipt date) are separate fields, because they move
   independently. Never collapse them into one "today".
 - **Freshness is computed, not asserted.** `index.json → freshness.status` is derived from the
@@ -776,7 +778,7 @@ hours. Now the date and the data cannot disagree.)
 
 ## What is *not* here
 
-No real‑time quotes (data is the previous trading day's settled close, T+1). No analyst consensus,
+No real‑time quotes (data is the previous business day's settled close). No analyst consensus,
 target prices or forward PER from brokerage sources — trailing PER (TTM) and PBR *are* published, computed
 from public filings (DART) and settled closes only, with `null` plus a reason (`pe_note`/`pb_note`) where
 they cannot be computed. No order execution. These are deliberate.
@@ -799,7 +801,9 @@ Cite as:
 
 > 자료: 한국주식데이터(aikstockdata.com) — 원천: 금융감독원 DART · 금융위원회 공공데이터포털
 
-The code in this repository is MIT licensed (see `LICENSE`). The data license above applies to the
+Operated by **SB Co., Ltd. (주식회사 에스비)**. Citation DOI (Zenodo concept DOI): <https://doi.org/10.5281/zenodo.22502446>
+
+The code in this repository is MIT-licensed (see `LICENSE`). The data license above applies to the
 published JSON/CSV files, not to this repository's code.
 
 The data is provided for information purposes and is **not investment advice**. It is a machine

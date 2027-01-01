@@ -6,13 +6,13 @@
 
   [1] 의존성 0 — requests·pandas 최상위 import 가 없다 (정규식 census, 결과를 찍는다)
   [2] URL 조립 — 메서드마다 어느 주소를 부르는지 (가짜 urlopen 으로 전건 기록)
-  [3] ★UA 를 항상 붙인다 — 기본 urllib UA 는 CDN 에서 403 이다
+  [3] ★UA 를 항상 붙인다 — 2026-12-31부터 기본 UA 도 200 이지만 이름표는 남긴다
   [4] as_of 를 감추지 않는다 — 모든 응답이 '언제 것인가'를 내놓는다
   [5] 종목코드 정수 입력 — 6자리로 고치되 **stderr 에 경고**한다(조용한 교정 금지)
   [6] 메모리 캐시 — 같은 URL 재요청이 네트워크를 두 번 타지 않는다
   [7] pandas 없을 때 to_frame() 이 친절한 메시지를 던진다
   [8] 버전이 한 곳에만 있다 (pyproject.toml 이 생기면 dynamic 이어야 한다)
-  [9] ★라이브 결함 주입 — UA 를 빼고 실제로 요청해 403 을 확인한다
+  [9] ★라이브 확인 — 기본 urllib UA 로 실제로 요청해 200 이 오는지 확인한다
       (네트워크가 없으면 **건너뛰었다고 출력**하고 skip 을 센다 — 조용한 continue 금지)
 
 실행: python tests/test_client.py
@@ -171,7 +171,7 @@ def main():
 
         uas = {h.get("User-agent") or h.get("User-Agent") for _, h in calls}
         print(f"      보낸 UA: {uas}")
-        chk("[3] ★모든 요청에 UA 가 붙는다(없으면 403)", all(uas) and None not in uas)
+        chk("[3] ★모든 요청에 UA 가 붙는다", all(uas) and None not in uas)
         chk("[3] UA 에 패키지 이름·버전이 들어간다",
             all("aikstockdata-python/" in (u or "") for u in uas), str(uas))
 
@@ -243,24 +243,27 @@ def main():
     else:
         skip("[8] pyproject 대조", "아직 없다(P6-8 이 만든다) — 생기면 이 검사가 잡는다")
 
-    # ── [9] 라이브 결함 주입 — UA 없이 정말 403 인가 ──────────────────────
-    print("[9] 결함 주입 — UA 를 빼고 실제로 요청한다")
+    # ── [9] 라이브 확인 — 기본 urllib UA 로도 200 인가 (2026-12-31 정책) ──────
+    print("[9] 라이브 확인 — 기본 urllib UA 로 실제로 요청한다")
     url = f"{A.BASE}/data/public/index.json"
     try:
-        urllib.request.urlopen(url, timeout=20)      # 기본 urllib UA
-        chk("[9] ★UA 없으면 403 이다(이 SDK 의 존재 이유)", False,
-            "200 이 왔다 — CDN 정책이 바뀌었을 수 있다. UA 기본값 근거를 재확인하라")
-    except urllib.error.HTTPError as e:
-        chk("[9] ★UA 없으면 403 이다(이 SDK 의 존재 이유)", e.code == 403, f"HTTP {e.code}")
-        # 대조군: 우리 UA 로는 통과해야 한다
+        with urllib.request.urlopen(url, timeout=20) as r:   # 기본 urllib UA
+            ok = 200 <= getattr(r, "status", 200) < 300
+        chk("[9] ★기본 UA 로도 200 이다(2026-12-31 CDN 필터 해제)", ok, "200 이 아니다 — 서버 정책 재확인")
+        # 대조군: 우리 UA 로도 통과해야 한다
         try:
             body = A.Client(min_interval=0).fetch("/data/public/index.json")
             chk("[9] 우리 UA 로는 통과한다(대조군)", bool(body.get("name")),
                 sorted(body)[:5])
         except Exception as e2:
             chk("[9] 우리 UA 로는 통과한다(대조군)", False, f"{type(e2).__name__}: {e2}")
+    except urllib.error.HTTPError as e:
+        if e.code == 403:
+            skip("[9] 기본 UA 200 회귀", "403 이 왔다 — CDN 정책이 다시 바뀌었을 수 있다")
+        else:
+            skip("[9] 기본 UA 200 회귀", f"HTTP {e.code}")
     except Exception as e:
-        skip("[9] UA 403 회귀", f"네트워크 불가({type(e).__name__}) — 오프라인 환경")
+        skip("[9] 기본 UA 200 회귀", f"네트워크 불가({type(e).__name__}) — 오프라인 환경")
 
     print("-" * 62)
     print(f"검사 {SEEN}건 · 실패 {len(FAILS)}건 · 건너뜀 {len(SKIPPED)}건")

@@ -2,10 +2,10 @@
 
 Common issues when integrating `aikstockdata.com` public JSON feeds or the remote MCP endpoint (https://mcp.aikstockdata.com/mcp).
 
-## 1. HTTP 403 when fetching from Python / HTTP 403 차단
+## 1. HTTP 403 / User-Agent (no longer blocked) / HTTP 403·User-Agent
 
-- **Cause / 원인**: Some CDN bot protection filters may reject default script user agents such as `Python-urllib/3.x`.
-- **Fix / 해결**: Always send a custom `User-Agent` header in every request.
+- **Status / 현황**: As of 2026-12-31 every User-Agent — including Python's default `Python-urllib/3.x` and requests with no UA header — returns HTTP `200`; the old CDN bot filter is off.
+- **Fix / 해결**: If a `403` ever appears, retry with any `User-Agent` header (a descriptive one is good practice).
 
   ```python
   req = urllib.request.Request(
@@ -26,7 +26,7 @@ Common issues when integrating `aikstockdata.com` public JSON feeds or the remot
 
 ## 4. Unexpected `stale` flag or old snapshot date / 데이터 갱신 지연
 
-- **Cause / 원인**: Feeds refresh once daily (~18:30 KST, T+1 close basis). Weekends, Korean market holidays, or upstream delays can leave `stale` true.
+- **Cause / 원인**: Feeds refresh once daily (~18:30 KST, previous business day's settled close basis). Weekends, Korean market holidays, or upstream delays can leave `stale` true.
 - **Fix / 해결**: Check `index.json` freshness/`stale` status and `coverage` (`published_n` / `universe_n`) before running downstream jobs or alerts.
 
 ## 5. `after_close` disclosure vs same-day close price / 장 마감 후 공시 시점 주의

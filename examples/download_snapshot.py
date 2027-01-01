@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download a dated offline snapshot of aikstockdata.com public JSON feeds.
 
-Stdlib only. Always sends a custom User-Agent header to avoid CDN bot blocks.
+Stdlib only. Sends a descriptive User-Agent header (recommended; since 2026-12-31 any UA returns 200).
 """
 
 from __future__ import annotations

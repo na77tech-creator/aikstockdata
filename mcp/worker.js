@@ -4,8 +4,8 @@
  * - 프로토콜: MCP Streamable HTTP (stateless). POST /mcp 에 JSON-RPC 2.0.
  *   initialize / notifications/* (202) / tools/list / tools/call / ping 지원.
  *   GET /mcp → 405(JSON 에러 본문). GET / → 사람용 안내 HTML. Mcp-Session-Id 는 무시(무상태).
- * - 원천: https://aikstockdata.com/data/public/* (공공데이터 가공물 — DART 공시·금융위 T+1 시세·
- *   기계 랭킹). 공공 원천 가공물 — 이용 조건은 aiksd-public-1.1. KIS 원시 데이터 미사용(2026-07-23 공공 전환).
+ * - 원천: https://aikstockdata.com/data/public/* (공공데이터 가공물 — DART 공시·금융위 전일 확정 종가 시세·
+ *   기계 랭킹). 공공 원천 가공물 — 이용 조건은 aiksd-public-1.2. KIS 원시 데이터 미사용(2026-07-23 공공 전환).
  *   인메모리 10분 캐시(+원천 실패 시 스테일 재사용).
  * - 빌드 도구 없음: 이 파일 하나가 배포 단위(deploy_mcp.py 가 그대로 PUT).
  * - 준법: 모든 도구 응답에 기준일 + 출처 URL + "투자 권유가 아닌 정보 제공입니다" 1줄 포함.
@@ -65,10 +65,10 @@ const INSTRUCTIONS =
   "★이 서버가 주는 것: 공시 유형별 이후 주가 경로(시장조정 중앙값 h0/h1/h5·CI95·상승확률)와 " +
   "그 근거가 되는 이벤트 원장 {N_EVENTS}건(접수 시각·세션 포함) — 가입·API 키 없이. | " +
   "Korean stock data from aikstockdata.com (한국주식데이터): DART disclosures in easy language, " +
-  "Financial Services Commission (금융위) T+1 confirmed closing prices, and machine-computed rankings " +
+  "Financial Services Commission (금융위) previous-business-day settled closing prices (전일 확정 종가), and machine-computed rankings " +
   "for {MARKETS}. Refreshed every trading day around 18:30 KST (the run starts at 18:10). No auth, no API key. Derived from Korean " +
   "government open data (DART, FSC). Non-commercial use with attribution; commercial redistribution is " +
-  "not permitted. Market prices are also subject to the FSC source licence (KOGL Type 4). " +
+  "not permitted. Market prices are also subject to the FSC source licence (KOGL Type 1: attribution). " +
   "All data is a dated snapshot, not real-time — always " +
   "read the '기준일' (as-of date) in every tool response. A value of null means 'not provided' and is " +
   "different from 0. Rankings are mechanical calculations from public financials, not stock picks. " +
@@ -467,7 +467,7 @@ const TOOLS = [
       const _bDow = /^\d{4}-\d{2}-\d{2}$/.test(_bIso)
         ? "일월화수목금토"[new Date(_bIso + "T00:00:00Z").getUTCDay()] : "";
       out.push(`한국 증시 요약 — 직전 확정 거래일 ${_bIso || "미기록"}${_bDow ? `(${_bDow})` : ""} ` +
-        "(한국주식데이터 · 금융위 T+1 확정 종가 · 오늘 장 시세가 아닙니다)");
+        "(한국주식데이터 · 금융위 전일 확정 종가 · 오늘 장 시세가 아닙니다)");
       out.push(`- 기준일: ${isoDate(basis)} · 스냅샷(실시간 아님)`);
       // 지수가 먼저다. "오늘 시장 어땠어"의 답은 등락 종목 수가 아니라 지수다.
       const ix = indexLine(d["market_index"]);
@@ -643,7 +643,7 @@ const TOOLS = [
     name: "get_stock",
     title: "종목 상세 (Stock detail)",
     description:
-      "One Korean stock by 6-digit code: T+1 confirmed close & change, market cap, latest " +
+      "One Korean stock by 6-digit code: prior-day settled close & change, market cap, latest " +
       "financials from the latest periodic report (revenue / operating income / net income, with YoY; " + "Korean reports are cumulative year-to-date, so H1 = Jan-Jun, not Q2 alone), PER(TTM) and PBR computed from public filings, and ranking signals. " +
       "Two as-of dates move independently — price (quote_as_of) and filings (disclosure_through); " +
       "the response header carries both, do not merge them into one \"today\". null means not provided, " +
@@ -703,9 +703,9 @@ const TOOLS = [
       const qt = s["quote"] || {};
       const out = [];
       out.push(`${s["name_ko"]} (${s["code"]}) — ${s["market"] || ""}`);
-      out.push(`기준일: ${isoDate(basis)} · 스냅샷(실시간 아님) · 출처: 공공데이터(금융위 T+1·DART)`);
+      out.push(`기준일: ${isoDate(basis)} · 스냅샷(실시간 아님) · 출처: 공공데이터(금융위 전일 확정 종가·DART)`);
       out.push("");
-      out.push("[시세 · 금융위 T+1 확정 종가]");
+      out.push("[시세 · 금융위 전일 확정 종가]");
       out.push(`- 종가: ${fmt(qt["close"])}원 (${pct(qt["change_pct"])})`);
       out.push(`- 시가총액: ${eok(qt["market_cap_krw"])}`);
       out.push(`- 거래량: ${fmt(qt["volume"])}주 · 상장주식수: ${fmt(qt["shares_outstanding"])}주`);
@@ -885,7 +885,7 @@ const TOOLS = [
     title: "지수·등락 폭 (Index & breadth)",
     description:
       "Index levels (KOSPI/KOSDAQ close, change, %) and up/down breadth — nothing else. " +
-      "Prices are the previous session's T+1 settled close, never real-time. Index and breadth " +
+      "Prices are the previous business day's settled close, never real-time. Index and breadth " +
       "routinely disagree — the index is cap-weighted, breadth is one vote per stock — which is why " +
       "both are returned; do not infer one from the other. " +
       "For the full daily digest (disclosures, rankings, movers) use get_today(). | " +
@@ -898,7 +898,7 @@ const TOOLS = [
       const basis = d["as_of"] || "";
       const b = d["market_breadth"] || {};
       const out = [];
-      out.push("한국 증시 지수·등락 폭 (aikstockdata.com · 금융위 T+1 확정 종가)");
+      out.push("한국 증시 지수·등락 폭 (aikstockdata.com · 금융위 전일 확정 종가)");
       out.push(`- 기준일: ${isoDate(basis)} · 스냅샷(실시간 아님)`);
       const ix = indexLine(d["market_index"]);
       out.push(ix ? `- 지수: ${ix}` : "- 지수: 이 발행본에 지수 블록이 없습니다");
@@ -1182,7 +1182,7 @@ const TOOLS = [
       }
       out.push("");
       out.push("전 영업일 확정 종가이며 수정주가가 아닙니다 — 권리락·병합 구간은 계열이 끊깁니다.");
-      // ★[2026-08-10 P6-I] 계산이 아니라 라벨을 고친다. 원천이 금융위 T+1 종가셋이라
+      // ★[2026-08-10 P6-I] 계산이 아니라 라벨을 고친다. 원천이 금융위 전일 확정 종가셋이라
       // 구조적으로 종가 기준일 수밖에 없다. pykrx 장중 기준과 낙폭이 2.0pp 차이 난다.
       //  ★[2026-09-11 · AUDIT_R R4] "원천에 장중 고저가 없다"는 틀렸다 — 같은 원천의
       //   s/{code}.json 에 quote.high·low 가 있다. **시계열 파일이 종가만 싣는 것**이다.
@@ -1682,7 +1682,7 @@ const TOOLS = [
           description: "거래대금 백분위 하한(0~100). 예: 70 이면 거래대금 상위 30%",
         },
         // ★[2026-08-10 P5-A] 고점 대비 낙폭. get_history 는 종목별로 이미 계산해
-        // 주는데 벌크로 거를 방법이 없어, 전 종목 낙폭을 구하려면 시계열을 1,463회
+        // 주는데 벌크로 거를 방법이 없어, 전 종목 낙폭을 구하려면 종목마다 시계열을
         // 받아야 했다(약 20분). 이제 screen.json 에 열로 들어 있다.
         min_drawdown_pct: {
           type: "number",
@@ -2005,7 +2005,7 @@ async function doInitialize(params) {
 // 침묵을 정상 신호로 쓰면, 배너 로직이 고장난 날과 정상인 날이 똑같아 보인다.
 //
 // 그리고 공시 축(disclosure_through)이 어디에도 없었다. 이 서비스는 시세와 공시가
-// **서로 다른 날짜**로 움직이는데(T+1 확정가 vs 당일 접수) 한쪽만 말해 왔다.
+// **서로 다른 날짜**로 움직이는데(전일 확정 종가 vs 당일 접수) 한쪽만 말해 왔다.
 //
 // 한 줄로 끝낸다. 12개 도구 × 모든 응답에 붙는 자리라 길면 그 자체가 비용이다.
 async function staleBanner() {
@@ -2087,7 +2087,7 @@ async function staleBanner() {
     const dtIso = iso(dt);
     const intradayHint = (dtIso && todayKst && todayKst > dtIso)
       ? " · 이후 접수분은 15:00 장중본(get_disclosures)" : "";
-    const line = `[신선도] ${word} · 시세 ${iso(qa) || "?"}(T+1 확정)` +
+    const line = `[신선도] ${word} · 시세 ${iso(qa) || "?"}(전일 확정)` +
       (dt ? ` · 공시 ${dtIso}${intradayHint}` : "") + " · 다음 갱신 18:30 전후(KST)\n";
 
     if (!bits.length) return line + "\n";
@@ -2268,7 +2268,7 @@ async function landingPage(url) {
 </head>
 <body>
 <h1>한국주식데이터 MCP 서버</h1>
-<p><a href="https://aikstockdata.com">aikstockdata.com</a>의 공개 데이터(상장 전 종목의 DART 공시·확정 종가(금융위 T+1)·기계 랭킹,
+<p><a href="https://aikstockdata.com">aikstockdata.com</a>의 공개 데이터(상장 전 종목의 DART 공시·확정 종가(금융위 전일 확정)·기계 랭킹,
 매 거래일 저녁 6시 30분 전후 KST 갱신)를 AI가 도구로 쓸 수 있게 하는 <strong>무인증·무료 MCP 서버</strong>입니다.
 회원가입·API 키가 필요 없고, 100% 공공데이터 가공물입니다.${basis ? ` 현재 데이터 기준일: <strong>${isoDate(basis)}</strong>.` : ""}</p>
 
@@ -2306,7 +2306,7 @@ async function landingPage(url) {
 <div class="disc"><strong>면책</strong> — 이 서버와 모든 도구 응답은 정보 제공 목적이며 투자 권유가 아닙니다.
 데이터는 기준일 시점의 스냅샷(실시간 아님)이고, 랭킹은 공개 산식의 기계 산정이며, 투자 판단과 책임은 이용자 본인에게 있습니다.</div>
 
-<footer>운영: <a href="https://aikstockdata.com">aikstockdata.com</a> — 한국주식데이터 · 서버 버전 ${SERVER_INFO.version}</footer>
+<footer>운영: 주식회사 에스비 (SB Co., Ltd.) · <a href="https://aikstockdata.com">aikstockdata.com</a> — 한국주식데이터 · 서버 버전 ${SERVER_INFO.version}</footer>
 </body>
 </html>`;
   return new Response(html, {

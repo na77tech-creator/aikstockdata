@@ -4,7 +4,7 @@ Korean–English glossary of the domain terms used across `aikstockdata.com` (`n
 
 | Term (EN) | 용어 (KO) | Meaning / 뜻 |
 | --- | --- | --- |
-| T+1 confirmed close | T+1 확정 종가 | Official end-of-day closing price from Korea FSC, published the next business day; never real-time. / 금융위 공공데이터의 확정 종가. 실시간이 아니라 전 영업일 값입니다. |
+| Prior-day settled close | 전일 확정 종가 | Official end-of-day closing price from Korea FSC for the previous business day; never real-time. / 금융위 공공데이터의 전 영업일 확정 종가. 실시간이 아닙니다. |
 | OpenDART / DART | 전자공시시스템 | FSS electronic disclosure system — the source of corporate filings. / 금융감독원 전자공시시스템. 공시 원문의 출처입니다. |
 | receipt_time | 접수 시각 (HH:MM) | Exact filing receipt time collected separately (the public API gives only the date). / 공개 API에는 없는 접수 시각(시:분). |
 | session | 장 구분 | Trading-session tag: `pre_open` (장전), `intraday` (장중), `after_close` (장마감 후). / 공시가 장중·장후 중 언제 접수됐는지 구분하는 태그. |

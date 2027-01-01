@@ -23,7 +23,7 @@ Full terms: https://aikstockdata.com/licenses/aiksd-public-1.2.txt
 
 ## Freshness & Missing Values
 
-- Published once per trading day around **18:30 KST**. This is **not real-time** data: prices are T+1 confirmed closes.
+- Published once per trading day around **18:30 KST**. This is **not real-time** data: prices are the previous business day's settled close (전일 확정 종가).
 - Missing values are explicitly **`null`** and never coerced to `0`. A real `0` (for example, no trade that day) stays `0`.
 - Check [index.json](https://aikstockdata.com/data/public/index.json) for `coverage` and `freshness` (`status`, `delayed_after`, `stale_after`) before relying on a snapshot.
 

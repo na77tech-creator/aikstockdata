@@ -19,7 +19,7 @@
    - `index.json`에 `coverage`와 신선도 상태(`stale`)를 계산값으로 노출
    - 실패·정정 로그를 숨기지 않는 운영 원칙
 4. **공공데이터 한계와 이용 조건 투명화**
-   - 시세는 실시간이 아닌 금융위 T+1 확정 종가
+   - 시세는 실시간이 아닌 금융위 전일 확정 종가
    - 코드는 MIT, 데이터는 출처 표기 비영리 이용(`aiksd-public-1.2`)
 5. **10초 체험 코드 (링크 연결)**
    - `examples/disclosures_watch.py`, `examples/curl_recipes.sh` 실행 예시

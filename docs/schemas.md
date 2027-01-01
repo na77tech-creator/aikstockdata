@@ -1,7 +1,7 @@
 # Public JSON Endpoints & Schema Reference
 
 - Base URL: `https://aikstockdata.com/data/public/`
-- Refresh cadence: each trading day around 18:30 KST (T+1 confirmed close, **not** real-time quotes)
+- Refresh cadence: each trading day around 18:30 KST (previous business day's settled close, **not** real-time quotes)
 - CORS: `Access-Control-Allow-Origin: *`
 - Data license: `aiksd-public-1.2` (non-commercial use with attribution to `aikstockdata.com`; see `license.url` in each payload)
 - Payload `schema_version`: `1.1` (single-stock history `s/{code}_history.json` is `1.0`)
@@ -26,7 +26,7 @@
 ## Shared Data Contracts
 
 - **Freshness lives under `freshness.status`**: `index.json` has no top-level `stale` field. Read `freshness.status` (for example `fresh`, observed on the 2026-12-26 snapshot) together with `freshness.quote_as_of`, `freshness.quote_as_of_age_days`, and `freshness.disclosure_through`. Quote freshness and disclosure freshness are two separate axes.
-- **Custom `User-Agent`**: send a descriptive `User-Agent` header on non-browser HTTP clients. The site reports that the front bot filter (the source of earlier HTTP `403` responses) was turned off on 2026-09-16, but a descriptive `User-Agent` is still recommended (`fetch_guide.user_agent_403` in `index.json`).
+- **`User-Agent` (optional)**: as of 2026-12-31 any `User-Agent` — including Python's default `urllib` UA — returns HTTP `200`; the earlier CDN bot filter is off. A descriptive `User-Agent` is still recommended (`fetch_guide.user_agent_403` in `index.json`).
 - **6-digit KRX tickers**: always parse and store ticker codes as strings (`"005930"`, never integer `5930`).
 - **`null` vs `0`**: missing values serialize as `null` (display as `"n/a"`). Real numeric `0` is a valid observation and must never be coerced to `"n/a"`.
 - **Dynamic coverage counts**: read `index.json` `coverage.published_n` / `coverage.universe_n` at runtime instead of hardcoding static stock totals (observed on the 2026-12-26 snapshot: `published_n` 2774, `universe_n` 2782, `excluded_n` 8).

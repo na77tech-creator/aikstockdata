@@ -4,8 +4,9 @@
     pip install aikstockdata
     python -c "import aikstockdata as a; print(a.Client().get_today()['as_of'])"
 
-가입도 API 키도 없다. 100% 공개·공공 데이터(금융위 T+1 확정 종가, DART 공시)이고
-자유롭게 재배포할 수 있다. 매 거래일 18:10 KST 에 갱신된다 — **실시간이 아니다.**
+가입도 API 키도 없다. 100% 공개·공공 데이터(금융위 전일 확정 종가, DART 공시)다.
+이용 조건은 aiksd-public-1.2 — 출처를 표기하면 비영리 목적으로 인용·이용할 수 있고,
+상업적 재배포는 허용되지 않는다. 매 거래일 18:10 KST 에 갱신된다 — **실시간이 아니다.**
 모든 응답의 `as_of_info` 를 읽어 언제 것인지 먼저 확인하라.
 
 정보 제공이며 투자 자문이 아니다.

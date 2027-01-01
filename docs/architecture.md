@@ -7,7 +7,7 @@ This document summarizes the high-level runtime architecture and public data con
                \                              /
                 \                            /
                  v                          v
-          [ Daily Batch Pipeline (~18:30 KST, T+1 close) ]
+          [ Daily Batch Pipeline (~18:30 KST, prior-day settled close) ]
                  |
                  +--> Static Public JSON Feeds (CORS: *)
                  |      https://aikstockdata.com/data/public/
@@ -29,16 +29,16 @@ This document summarizes the high-level runtime architecture and public data con
         |                 |                  |
         v                 v                  v
    Browser Apps     Python/Node/CLI     MCP Clients
-  (CORS fetch)      (custom User-Agent) (Claude, Cursor, etc.)
+  (CORS fetch)      (any User-Agent)   (Claude, Cursor, etc.)
 ```
 
 ## Key Components
 
 ### 1. Daily Static JSON Publishing (~18:30 KST)
 
-- Market prices and OpenDART filings are aggregated once daily after the Korean market close (T+1 / end-of-day basis, **not** real-time quotes).
+- Market prices and OpenDART filings are aggregated once daily after the Korean market close (previous business day's settled close / end-of-day basis, **not** real-time quotes).
 - Public JSON files are served under https://aikstockdata.com/data/public/ with `Access-Control-Allow-Origin: *`, allowing direct browser `fetch()` calls without a proxy.
-- Automated clients should send a descriptive `User-Agent` header: some CDN bot filters may reject default library user agents (for example Python's default `urllib` UA) with HTTP `403`. If a request is blocked, retry with a custom `User-Agent`.
+- Automated clients may send a descriptive `User-Agent` header, but it is no longer required: as of 2026-12-31 any `User-Agent` (including Python's default `urllib` UA) returns HTTP `200`. If a `403` ever appears, retry with any `User-Agent`.
 
 ### 2. Stateless Remote MCP Endpoint
 

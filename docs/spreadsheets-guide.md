@@ -1,6 +1,6 @@
 # Spreadsheet Integration Guide (Google Sheets & Excel) / 스프레드시트 연동 가이드
 
-AI K-Stock Data (https://aikstockdata.com) publishes keyless public **JSON** feeds (refreshed daily around 18:30 KST / 일 1회 18:30 KST 갱신, T+1 종가·공시 기준).
+AI K-Stock Data (https://aikstockdata.com) publishes keyless public **JSON** feeds (refreshed daily around 18:30 KST / 일 1회 18:30 KST 갱신, 전일 확정 종가·공시 기준).
 
 ## 1. Excel Power Query (추천 / Recommended)
 
@@ -34,7 +34,7 @@ The output uses `utf-8-sig` (UTF-8 with BOM), so Korean text opens cleanly in Ex
 
 ## 3. Data Notice & Attribution / 데이터 이용 안내
 
-- Data refreshes once daily (typically ~18:30 KST, T+1 close basis — not real-time quotes / 실시간 시세 아님).
+- Data refreshes once daily (typically ~18:30 KST, previous business day's settled close basis — not real-time quotes / 실시간 시세 아님).
 - Always check `index.json` freshness/`stale` status before relying on a sheet for reporting.
 - Client code is MIT-licensed; public data follows `aiksd-public-1.2` (non-commercial use with attribution to `aikstockdata.com`; no commercial redistribution).
 - 출처 표기: `Data: aikstockdata.com (FSC Public Data Portal · FSS OpenDART, non-commercial use)`

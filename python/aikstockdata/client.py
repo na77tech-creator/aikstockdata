@@ -6,10 +6,10 @@
 
   · **의존성 0.** urllib.request + json 만 쓴다. requests 조차 쓰지 않는다 —
     설치 장벽이 곧 사용 장벽이다. pandas 는 extras 이고 없으면 친절히 말한다.
-  · **UA 는 항상 붙인다.** 표준 urllib 의 기본 UA(Python-urllib/x.y)는 CDN 봇
-    필터에 403 을 받는다. 우리가 그 사실을 아는데 소비자가 다시 알아낼 이유가 없다.
+  · **UA 는 항상 붙인다.** 2026-12-31부터는 어떤 UA 든 200 이라 필수가 아니지만,
+    요청 주체를 밝히는 이름표는 남는 습관이다.
   · **as_of 를 감추지 않는다.** 이 데이터는 실시간이 아니다(매 거래일 18:10 KST
-    발행, 시세는 T+1 확정 종가). 그것을 감추는 SDK 는 오답의 원인이 된다.
+    발행, 시세는 전일 확정 종가). 그것을 감추는 SDK 는 오답의 원인이 된다.
     모든 반환값에 as_of·as_of_iso·snapshot_id·generated_kst 를 그대로 싣는다.
   · **종목코드는 언제나 문자열.** 정수가 오면 6자리로 채우되 **경고를 찍는다** —
     조용히 고치면 소비자가 자기 버그를 모른다.
@@ -138,7 +138,7 @@ class Client:
         if gap > 0:
             time.sleep(gap)
         req = urllib.request.Request(url, headers={
-            # ★이 한 줄이 이 패키지가 존재하는 이유의 절반이다. 기본 UA 는 403 이다.
+            # 2026-12-31부터 기본 UA 도 200 이다 — 이름을 밝히는 UA 는 권장 사항이다.
             "User-Agent": self.user_agent,
             "Accept": "application/json, text/plain, */*",
         })
@@ -148,7 +148,7 @@ class Client:
         except urllib.error.HTTPError as e:
             hint = ""
             if e.code == 403:
-                hint = (" — User-Agent 가 비었거나 기본 urllib UA 로 보입니다. "
+                hint = (" — 403 이면 User-Agent 를 아무 값으로나 바꿔 다시 시도해 보세요. "
                         "이 패키지는 항상 UA 를 붙이므로, 직접 헤더를 덮어썼는지 보세요.")
             raise ApiError(f"HTTP {e.code} {url}{hint}", status=e.code, url=url) from None
         except Exception as e:
